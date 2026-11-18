@@ -47,6 +47,7 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 28p
   radial-gradient(circle at 92% 55%, rgba(26,143,208,.2) 0 40px, transparent 41px),
   radial-gradient(circle at 78% 70%, rgba(255,200,61,.5) 0 22px, transparent 23px),
   var(--encre); color: #fff; }
+.diane { margin: 0 0 18px; color: var(--soleil); font: 800 clamp(4rem, 13vw, 9rem)/.85 var(--police); letter-spacing: -.06em; }
 .hero h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); font-weight: 800; max-width: 14em; }
 .hero p { max-width: 36em; font-size: 1.15rem; margin: 22px 0 32px; color: #cfe3ee; }
 
