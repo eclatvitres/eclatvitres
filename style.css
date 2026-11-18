@@ -1,0 +1,187 @@
+:root {
+  --encre: #0e2a3b;
+  --eau: #1a8fd0;
+  --eau-fonce: #0f6fa8;
+  --mousse: #f2f8fb;
+  --soleil: #ffc83d;
+  --gris: #5b7080;
+  --ligne: #d3e2ea;
+  --erreur: #b3261e;
+  --ok: #1d7a4a;
+  --police: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--encre);
+  background: var(--mousse);
+  line-height: 1.55;
+}
+h1, h2, h3, .logo { font-family: var(--police); line-height: 1.1; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+
+/* En-tête */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 5vw, 56px);
+  background: var(--encre); color: #fff;
+}
+.logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+.logo span { color: var(--soleil); }
+.top nav { display: flex; gap: 20px; }
+.top nav a { text-decoration: none; font-weight: 500; opacity: .9; }
+.top nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* Sections */
+section { padding: 64px clamp(16px, 5vw, 56px); max-width: 1180px; margin: 0 auto; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 28px; }
+
+/* Hero */
+.hero { padding-top: 88px; padding-bottom: 88px; max-width: none; background:
+  radial-gradient(circle at 85% 20%, rgba(26,143,208,.35) 0 90px, transparent 91px),
+  radial-gradient(circle at 92% 55%, rgba(26,143,208,.2) 0 40px, transparent 41px),
+  radial-gradient(circle at 78% 70%, rgba(255,200,61,.5) 0 22px, transparent 23px),
+  var(--encre); color: #fff; }
+.hero h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); font-weight: 800; max-width: 14em; }
+.hero p { max-width: 36em; font-size: 1.15rem; margin: 22px 0 32px; color: #cfe3ee; }
+
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  background: var(--soleil); color: var(--encre);
+  font: 700 1.05rem var(--police);
+  padding: 14px 28px; border-radius: 999px; text-decoration: none;
+}
+.btn:hover { background: #ffd666; }
+
+/* Cartes de tarifs */
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.carte {
+  background: #fff; border: 2px solid var(--ligne); border-radius: 14px;
+  padding: 24px; display: flex; flex-direction: column; gap: 8px;
+}
+.carte.star { border-color: var(--eau); }
+.carte h3 { font-size: 1.4rem; }
+.carte .prix { font: 800 2.4rem var(--police); color: var(--eau-fonce); }
+.carte .duree { color: var(--gris); font-size: .95rem; }
+.carte button { margin-top: auto; }
+.badge { align-self: flex-start; background: var(--soleil); font-weight: 700; font-size: .85rem; padding: 2px 10px; border-radius: 999px; }
+.note { color: var(--gris); font-size: .95rem; margin-top: 16px; }
+
+/* Formulaire */
+.reservation { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start; }
+form { display: flex; flex-direction: column; gap: 20px; }
+fieldset { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 20px; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+legend { font: 700 1.15rem var(--police); padding: 0 8px; }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: .95rem; flex: 1; }
+input[type="text"], input[type="tel"], input[type="email"], input[type="date"], select, textarea {
+  font: inherit; padding: 11px 12px; border: 1.5px solid var(--ligne); border-radius: 8px; background: #fff; color: var(--encre); width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--eau); outline: none; box-shadow: 0 0 0 3px rgba(26,143,208,.25); }
+.date-stockee { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ligne { display: flex; gap: 14px; flex-wrap: wrap; }
+.ligne > label { min-width: 160px; }
+.check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; }
+.check input { width: 18px; height: 18px; accent-color: var(--eau); }
+.options { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Calendrier personnalisé */
+.calendrier { max-width: 430px; padding: 18px; border: 1px solid var(--ligne); border-radius: 16px; background: linear-gradient(145deg, #fff, #f4fafc); box-shadow: 0 8px 22px rgba(14,42,59,.08); }
+.calendrier-barre { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 8px; margin-bottom: 18px; text-align: center; }
+.calendrier-barre strong { font: 700 1.15rem var(--police); text-transform: capitalize; }
+.mois-navigation { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--ligne); border-radius: 50%; background: #fff; color: var(--encre); cursor: pointer; font-size: 1.5rem; line-height: 1; }
+.mois-navigation:hover:not(:disabled) { border-color: var(--eau); background: #e8f6fc; color: var(--eau-fonce); }
+.mois-navigation:disabled { opacity: .3; cursor: not-allowed; }
+.jours-semaine, .jours-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.jours-semaine { margin-bottom: 7px; color: var(--gris); font-size: .72rem; font-weight: 700; text-align: center; text-transform: uppercase; }
+.jour, .jour-vide { min-height: 38px; }
+.jour { border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--encre); cursor: pointer; font: 600 .95rem var(--police); }
+.jour:hover:not(:disabled) { border-color: var(--eau); background: #e8f6fc; transform: translateY(-1px); }
+.jour.selectionne { border-color: var(--eau-fonce); background: var(--eau); color: #fff; box-shadow: 0 4px 10px rgba(26,143,208,.28); }
+.jour.indisponible, .jour:disabled { color: #a7b6bd; background: #edf2f4; cursor: not-allowed; text-decoration: line-through; }
+.calendrier-legende { display: flex; gap: 16px; margin-top: 16px; color: var(--gris); font-size: .78rem; }
+.calendrier-legende span { display: inline-flex; align-items: center; gap: 5px; }
+.pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--eau); }
+.pastille.ferme { background: #b9c5ca; }
+
+/* Choix de formule, options, créneaux : boutons radio / cases stylés */
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.choix label, .creneaux label, .options label {
+  border: 2px solid var(--ligne); border-radius: 10px; padding: 12px 14px;
+  cursor: pointer; flex: none; text-align: center; font-weight: 600; background: var(--mousse);
+}
+.options label { flex-direction: row; gap: 8px; text-align: left; }
+.choix input, .creneaux input, .options input { position: absolute; opacity: 0; pointer-events: none; }
+.choix label:has(input:checked), .creneaux label:has(input:checked), .options label:has(input:checked) {
+  border-color: var(--eau); background: #e3f2fb;
+}
+.choix label:has(input:focus-visible), .creneaux label:has(input:focus-visible), .options label:has(input:focus-visible) {
+  outline: 3px solid var(--soleil);
+}
+.choix small { display: block; font-weight: 400; color: var(--gris); }
+.creneaux { display: flex; flex-direction: column; gap: 12px; }
+.creneaux-entete {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  border-radius: 12px; background: linear-gradient(110deg, #e8f6fc, #f7fbfd);
+  color: var(--encre);
+}
+.creneaux-entete strong, .creneaux-entete small { display: block; }
+.creneaux-entete strong { font: 700 1rem var(--police); }
+.creneaux-entete small { color: var(--gris); text-transform: capitalize; }
+.creneaux-icone {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px;
+  border-radius: 50%; background: var(--eau); color: #fff; font-size: 1.45rem; line-height: 1;
+}
+.creneaux-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.creneaux label {
+  display: flex; align-items: center; gap: 4px; min-height: 72px;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.creneaux label:hover:not(.complet) { transform: translateY(-2px); border-color: var(--eau); box-shadow: 0 5px 14px rgba(14,42,59,.1); }
+.creneaux .heure { font: 800 1.2rem var(--police); color: var(--encre); }
+.creneaux .disponibilite { color: var(--ok); font-size: .78rem; font-weight: 500; }
+.creneaux label:has(input:checked) { box-shadow: 0 5px 14px rgba(26,143,208,.2); }
+.creneaux label:has(input:checked) .disponibilite { color: var(--eau-fonce); }
+.creneaux label.complet { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+
+.erreur { color: var(--erreur); font-weight: 600; margin: 0; }
+
+/* Récapitulatif */
+.recap { position: sticky; top: 84px; background: #fff; border: 2px dashed var(--eau); border-radius: 14px; padding: 22px; }
+.recap h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.recap dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: .95rem; }
+.recap dd { margin: 0; text-align: right; font-weight: 600; }
+.recap dt.vide { grid-column: 1 / -1; color: var(--gris); }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--encre); margin: 16px 0 0; padding-top: 12px; font: 700 1.1rem var(--police); }
+.total strong { font-size: 2rem; color: var(--eau-fonce); }
+
+.confirmation { margin-top: 28px; background: #e6f6ec; border: 2px solid var(--ok); border-radius: 14px; padding: 22px; }
+.confirmation h3 { color: var(--ok); margin-bottom: 8px; font-size: 1.4rem; }
+
+/* Espace laveur */
+.bilan { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0 24px; }
+.bilan div { background: var(--encre); color: #fff; border-radius: 12px; padding: 14px 20px; }
+.bilan strong { display: block; font: 800 1.8rem var(--police); color: var(--soleil); }
+.liste { display: grid; gap: 14px; }
+.resa { background: #fff; border: 1px solid var(--ligne); border-left: 6px solid var(--eau); border-radius: 12px; padding: 18px; display: grid; gap: 6px; }
+.resa.fait { border-left-color: var(--ok); opacity: .7; }
+.resa h3 { font-size: 1.15rem; }
+.resa p { margin: 0; font-size: .95rem; }
+.resa .actions { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.resa button { font: 600 .9rem var(--police); padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--encre); background: #fff; cursor: pointer; }
+.resa button:hover { background: var(--mousse); }
+.resa button.danger { border-color: var(--erreur); color: var(--erreur); }
+.vide-msg { color: var(--gris); background: #fff; border: 1px dashed var(--ligne); border-radius: 12px; padding: 24px; text-align: center; }
+
+footer { text-align: center; padding: 32px 16px; color: var(--gris); font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .reservation { grid-template-columns: 1fr; }
+  .recap { position: static; order: -1; }
+  .top nav { gap: 12px; font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
