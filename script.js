@@ -1,8 +1,8 @@
 /* ===== Données (modifiables) ===== */
 const SERVICES = [
-  { id: "express", nom: "Formule 1 – Intérieur", prix: 25, duree: "45 min", desc: "Nettoyage intérieur complet : aspiration, tapis et surfaces. Sans lavage des sièges." },
-  { id: "complet", nom: "Formule 2 – Extérieur", prix: 49, duree: "1 h 30", desc: "Lavage extérieur, vitres et nettoyage simple des jantes." },
-  { id: "premium", nom: "Formule 3 – Tout complet", prix: 89, duree: "3 h", desc: "Intérieur et extérieur avec finitions et détails approfondis.", star: true }
+  { id: "express", nom: "Formule 1 – Intérieur", prix: 20, duree: "45 min", desc: "Nettoyage intérieur complet : aspiration, tapis et surfaces. Sans lavage des sièges." },
+  { id: "complet", nom: "Formule 2 – Extérieur", prix: 30, duree: "1 h 30", desc: "Lavage extérieur, vitres et nettoyage simple des jantes." },
+  { id: "premium", nom: "Formule 3 – Tout complet", prix: 50, duree: "3 h", desc: "Intérieur et extérieur avec finitions et détails approfondis.", star: true }
 ];
 const VEHICULES = {
   citadine:   { nom: "Citadine", coef: 1 },
