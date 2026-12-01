@@ -1,8 +1,8 @@
 /* ===== Données (modifiables) ===== */
 const SERVICES = [
-  { id: "express", nom: "Express", prix: 25, duree: "45 min", desc: "Extérieur, jantes et vitres." },
-  { id: "complet", nom: "Complet", prix: 49, duree: "1 h 30", desc: "Extérieur + aspiration et nettoyage de l’intérieur.", star: true },
-  { id: "premium", nom: "Premium", prix: 89, duree: "3 h", desc: "Complet + cire protectrice et shampoing des sièges." }
+  { id: "express", nom: "Formule 1 – Intérieur", prix: 25, duree: "45 min", desc: "Nettoyage intérieur complet : aspiration, tapis et surfaces. Sans lavage des sièges." },
+  { id: "complet", nom: "Formule 2 – Extérieur", prix: 49, duree: "1 h 30", desc: "Lavage extérieur, vitres et nettoyage simple des jantes." },
+  { id: "premium", nom: "Formule 3 – Tout complet", prix: 89, duree: "3 h", desc: "Intérieur et extérieur avec finitions et détails approfondis.", star: true }
 ];
 const VEHICULES = {
   citadine:   { nom: "Citadine", coef: 1 },
