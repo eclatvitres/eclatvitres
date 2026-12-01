@@ -14,7 +14,6 @@ const OPTIONS = [
   { id: "poils",  nom: "Poils d’animaux",   prix: 15 },
   { id: "odeur",  nom: "Désodorisant",      prix: 8 }
 ];
-const CRENEAUX = ["09:00", "11:00", "14:00", "16:00"];
 const CLE = "eclatauto_reservations";
 const EMAIL_CONFIG = window.EMAIL_CONFIG || {};
 
@@ -30,6 +29,14 @@ function charger() {
 function sauver(liste) {
   try { localStorage.setItem(CLE, JSON.stringify(liste)); }
   catch (e) { console.error("Sauvegarde impossible", e); }
+}
+
+function creneauxPourDate(date) {
+  const [annee, mois, jour] = date.split("-").map(Number);
+  const weekEnd = [0, 6].includes(new Date(annee, mois - 1, jour).getDay());
+  return weekEnd
+    ? ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+    : ["18:00", "19:00"];
 }
 
 function emailEstConfigure() {
@@ -122,7 +129,7 @@ function afficherCreneaux() {
   const dateAffichee = new Date(jour + "T12:00").toLocaleDateString("fr-FR", {
     weekday: "long", day: "numeric", month: "long"
   });
-  const creneaux = CRENEAUX.map((h) => {
+  const creneaux = creneauxPourDate(jour).map((h) => {
     const complet = pris.includes(h);
     return `<label class="${complet ? "complet" : ""}">
       <input type="radio" name="heure" value="${h}" ${complet ? "disabled" : ""}>
@@ -233,10 +240,10 @@ function afficherCalendrier() {
 
   for (let jour = 1; jour <= joursDansLeMois; jour++) {
     const valeur = dateLocaleISO(annee, mois, jour);
-    const indisponible = valeur < aujourd || estDimanche(valeur) || estJourFerie(valeur);
+    const indisponible = valeur < aujourd || estJourFerie(valeur);
     const selectionne = valeur === $("#date").value;
     const classe = [selectionne ? "selectionne" : "", indisponible ? "indisponible" : ""].filter(Boolean).join(" ");
-    const raison = estDimanche(valeur) ? "Fermé le dimanche" : estJourFerie(valeur) ? "Jour férié" : "Date indisponible";
+    const raison = estJourFerie(valeur) ? "Jour férié" : "Date indisponible";
     jours.push(`<button type="button" class="jour ${classe}" data-date="${valeur}" ${indisponible ? "disabled" : ""} aria-label="${jour} ${titre}" title="${indisponible ? raison : "Choisir cette date"}">${jour}</button>`);
   }
 
@@ -252,7 +259,7 @@ function afficherCalendrier() {
 }
 
 function choisirDate(valeur) {
-  if (estDimanche(valeur) || estJourFerie(valeur) || valeur < aujourdhui()) return;
+  if (estJourFerie(valeur) || valeur < aujourdhui()) return;
   $("#date").value = valeur;
   montrerErreur("#errCreneau", "");
   afficherCalendrier();
@@ -275,8 +282,8 @@ function envoyer(e) {
     montrerErreur("#errCreneau", "Choisissez un jour et un créneau horaire.");
     return;
   }
-  if (estDimanche($("#date").value) || estJourFerie($("#date").value)) {
-    montrerErreur("#errCreneau", "Les réservations ne sont pas disponibles le dimanche ni les jours fériés.");
+  if (estJourFerie($("#date").value)) {
+    montrerErreur("#errCreneau", "Les réservations ne sont pas disponibles les jours fériés.");
     return;
   }
   const requis = ["#adresse", "#cp", "#ville", "#nom", "#tel", "#email"];
