@@ -16,6 +16,7 @@ const OPTIONS = [
 ];
 const CRENEAUX = ["09:00", "11:00", "14:00", "16:00"];
 const CLE = "eclatauto_reservations";
+const EMAIL_CONFIG = window.EMAIL_CONFIG || {};
 
 /* ===== Outils ===== */
 const $ = (s) => document.querySelector(s);
@@ -29,6 +30,62 @@ function charger() {
 function sauver(liste) {
   try { localStorage.setItem(CLE, JSON.stringify(liste)); }
   catch (e) { console.error("Sauvegarde impossible", e); }
+}
+
+function emailEstConfigure() {
+  return Boolean(
+    window.emailjs &&
+    EMAIL_CONFIG.publicKey &&
+    EMAIL_CONFIG.serviceId &&
+    EMAIL_CONFIG.templateId &&
+    EMAIL_CONFIG.recipient
+  );
+}
+
+function envoyerNotificationEmail(resa) {
+  if (!emailEstConfigure()) return Promise.resolve({ configure: false, envoye: false });
+
+  emailjs.init({ publicKey: EMAIL_CONFIG.publicKey });
+  const date = new Date(resa.date + "T12:00").toLocaleDateString("fr-FR", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+  const options = resa.options.length ? resa.options.join(", ") : "Aucune";
+  const message = [
+    `Nouvelle réservation ${resa.id}`,
+    `Client : ${resa.nom}`,
+    `Téléphone : ${resa.tel}`,
+    `E-mail : ${resa.email}`,
+    `Date : ${date}`,
+    `Heure : ${resa.heure}`,
+    `Formule : ${resa.service}`,
+    `Véhicule : ${resa.vehicule}${resa.modele ? " – " + resa.modele : ""}`,
+    `Adresse : ${resa.adresse}, ${resa.cp} ${resa.ville}`,
+    `Options : ${options}`,
+    `Total : ${euro(resa.total)}`
+  ].join("\n");
+
+  return emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.templateId, {
+    to_email: EMAIL_CONFIG.recipient,
+    subject: `ÉclatAuto – nouvelle réservation ${resa.id}`,
+    message,
+    reservation_id: resa.id,
+    client_name: resa.nom,
+    client_phone: resa.tel,
+    client_email: resa.email,
+    reservation_date: date,
+    reservation_time: resa.heure,
+    service: resa.service,
+    vehicle: resa.vehicule,
+    options,
+    total: euro(resa.total),
+    address: `${resa.adresse}, ${resa.cp} ${resa.ville}`
+  }).then(
+    () => ({ configure: true, envoye: true }),
+    (error) => {
+      console.error("Notification e-mail impossible", error);
+      return { configure: true, envoye: false };
+    }
+  );
 }
 
 /* ===== Affichage des formules ===== */
@@ -253,6 +310,7 @@ function envoyer(e) {
   const liste = charger();
   liste.push(resa);
   sauver(liste);
+  envoyerNotificationEmail(resa);
 
   const conf = $("#confirmation");
   conf.hidden = false;

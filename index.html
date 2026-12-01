@@ -121,6 +121,16 @@
   <p>ÉclatAuto – maquette de démonstration. Les réservations restent dans votre navigateur.</p>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+<script>
+  // À compléter avec les identifiants de ton compte EmailJS.
+  window.EMAIL_CONFIG = {
+    publicKey: "",
+    serviceId: "",
+    templateId: "",
+    recipient: ""
+  };
+</script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
