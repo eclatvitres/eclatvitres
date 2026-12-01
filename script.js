@@ -274,6 +274,7 @@ function envoyer(e) {
 
 /* ===== Espace laveur ===== */
 function afficherLaveur() {
+  if (!$("#bilan") || !$("#listeResa")) return;
   const liste = charger().sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
   const aFaire = liste.filter((r) => r.statut === "a-faire");
   const chiffre = liste.filter((r) => r.statut === "fait").reduce((s, r) => s + r.total, 0);
@@ -353,4 +354,4 @@ $("#tel").addEventListener("input", (e) => {
 });
 $("#formResa").addEventListener("change", majRecap);
 $("#formResa").addEventListener("submit", envoyer);
-$("#listeResa").addEventListener("click", actionLaveur);
+if ($("#listeResa")) $("#listeResa").addEventListener("click", actionLaveur);
