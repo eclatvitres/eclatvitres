@@ -6,8 +6,8 @@ const SERVICES = [
 ];
 const VEHICULES = {
   citadine:   { nom: "Citadine", coef: 1 },
-  berline:    { nom: "Berline / SUV", coef: 1.2 },
-  utilitaire: { nom: "Utilitaire", coef: 1.4 }
+  berline:    { nom: "Berline / SUV", coef: 1 },
+  utilitaire: { nom: "Utilitaire", coef: 1 }
 };
 const OPTIONS = [
   { id: "jantes", nom: "Jantes détaillées", prix: 10 },
