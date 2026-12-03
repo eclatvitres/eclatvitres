@@ -1,8 +1,8 @@
 /* ===== Tarifs vitrages : accessibles et modifiables ===== */
 const SERVICES = [
-  { id: "exterieur", nom: "Formule 1 – Extérieur", prix: { standard: 5, baie: 8, velux: 7 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure et des rebords accessibles." },
-  { id: "double", nom: "Formule 2 – Intérieur + extérieur", prix: { standard: 8, baie: 12, velux: 11 }, duree: "Le meilleur équilibre", desc: "Les deux faces, les rebords et les traces du quotidien.", star: true },
-  { id: "soin", nom: "Formule 3 – Grand nettoyage", prix: { standard: 10, baie: 15, velux: 14 }, duree: "Finition soignée", desc: "Intérieur et extérieur avec encadrements et finitions plus poussées." }
+  { id: "interieur", nom: "Formule 1 – Intérieur", prix: { standard: 6, baie: 9, velux: 8 }, duree: "Vitrage intérieur", desc: "Nettoyage de la face intérieure et des traces du quotidien." },
+  { id: "exterieur", nom: "Formule 2 – Extérieur", prix: { standard: 5, baie: 8, velux: 7 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure et des rebords accessibles." },
+  { id: "double", nom: "Formule 3 – Intérieur + extérieur", prix: { standard: 10, baie: 15, velux: 14 }, duree: "Le nettoyage complet", desc: "Les deux faces, les rebords et une finition soignée.", star: true }
 ];
 const TYPES = [{ id: "standard", nom: "Fenêtres classiques" }, { id: "baie", nom: "Baies vitrées" }, { id: "velux", nom: "Velux" }];
 const CLE = "eclatvitres_reservations";
@@ -15,7 +15,7 @@ function sauver(liste) { try { localStorage.setItem(CLE, JSON.stringify(liste));
 
 function afficherServices() {
   $("#cartesServices").innerHTML = SERVICES.map((s) => `<article class="carte ${s.star ? "star" : ""}">${s.star ? '<span class="badge">Le plus choisi</span>' : ""}<h3>${s.nom}</h3><p class="prix">à partir de ${s.prix.standard} €</p><p class="duree">${s.duree}</p><p>${s.desc}</p><button class="btn btn-secondaire" type="button" data-choix="${s.id}">Choisir cette formule</button></article>`).join("");
-  $("#choixService").innerHTML = SERVICES.map((s, i) => `<label><input type="radio" name="service" value="${s.id}" ${i === 1 ? "checked" : ""}><strong>${s.nom}</strong><small>Classique : ${s.prix.standard} € · unité</small></label>`).join("");
+  $("#choixService").innerHTML = SERVICES.map((s, i) => `<label><input type="radio" name="service" value="${s.id}" ${i === 2 ? "checked" : ""}><strong>${s.nom}</strong><small>Classique : ${s.prix.standard} € · unité</small></label>`).join("");
 }
 
 function quantites() { return { standard: Number($("#nbStandard").value) || 0, baie: Number($("#nbBaies").value) || 0, velux: Number($("#nbVelux").value) || 0 }; }
