@@ -1,14 +1,16 @@
 /* ===== Tarifs vitrages : accessibles et modifiables ===== */
 const SERVICES = [
-  { id: "interieur", nom: "Formule 1 – Intérieur", prix: { petite: 6, standard: 8, grande: 10, baie: 18 }, duree: "Vitrage intérieur", desc: "Nettoyage de la face intérieure et des traces du quotidien." },
-  { id: "exterieur", nom: "Formule 2 – Extérieur", prix: { petite: 4, standard: 6, grande: 8, baie: 15 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure et des rebords accessibles." },
-  { id: "double", nom: "Formule 3 – Intérieur + extérieur", prix: { petite: 9, standard: 12, grande: 16, baie: 24 }, duree: "Le nettoyage complet", desc: "Les deux faces, les rebords et une finition soignée.", star: true }
+  { id: "interieur", nom: "Formule 1 – Intérieur", prix: { petite: 3, standard: 4, grande: 5, porte: 6, baie: 9, velux: 5 }, duree: "Vitrage intérieur", desc: "Nettoyage de la face intérieure et des traces du quotidien." },
+  { id: "exterieur", nom: "Formule 2 – Extérieur", prix: { petite: 3, standard: 4, grande: 5, porte: 6, baie: 9, velux: 5 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure et des rebords accessibles." },
+  { id: "double", nom: "Formule 3 – Intérieur + extérieur", prix: { petite: 5, standard: 7, grande: 9, porte: 10, baie: 15, velux: 8 }, duree: "Le nettoyage complet", desc: "Les deux faces, les rebords et une finition soignée.", star: true }
 ];
 const TYPES = [
   { id: "petite", nom: "Petites fenêtres" },
   { id: "standard", nom: "Fenêtres standards" },
   { id: "grande", nom: "Grandes fenêtres" },
-  { id: "baie", nom: "Baies vitrées" }
+  { id: "porte", nom: "Portes-fenêtres" },
+  { id: "baie", nom: "Baies vitrées" },
+  { id: "velux", nom: "Velux accessibles" }
 ];
 const CLE = "eclatvitres_reservations";
 const $ = (s) => document.querySelector(s);
@@ -23,7 +25,7 @@ function afficherServices() {
   $("#choixService").innerHTML = SERVICES.map((s, i) => `<label><input type="radio" name="service" value="${s.id}" ${i === 2 ? "checked" : ""}><strong>${s.nom}</strong><small>Classique : ${s.prix.standard} € · unité</small></label>`).join("");
 }
 
-function quantites() { return { petite: Number($("#nbPetites").value) || 0, standard: Number($("#nbStandard").value) || 0, grande: Number($("#nbGrandes").value) || 0, baie: Number($("#nbBaies").value) || 0 }; }
+function quantites() { return { petite: Number($("#nbPetites").value) || 0, standard: Number($("#nbStandard").value) || 0, grande: Number($("#nbGrandes").value) || 0, porte: Number($("#nbPortes").value) || 0, baie: Number($("#nbBaies").value) || 0, velux: Number($("#nbVelux").value) || 0 }; }
 function calculer() {
   const service = SERVICES.find((s) => s.id === document.querySelector('input[name="service"]:checked')?.value); if (!service) return null;
   const q = quantites(), lignes = TYPES.filter((type) => q[type.id] > 0).map((type) => ({ ...type, nombre: q[type.id], prixUnitaire: service.prix[type.id], total: q[type.id] * service.prix[type.id] }));
