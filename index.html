@@ -3,134 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ÉclatAuto – Lavage de voiture à domicile</title>
+  <title>Éclat Vitres – Nettoyage de vitres à domicile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="top">
+    <a class="logo" href="#accueil">Éclat<span>Vitres</span></a>
+    <nav><a href="#tarifs">Tarifs</a><a href="#fonctionnement">Comment ça marche</a><a href="#reserver">Réserver</a></nav>
+  </header>
 
-<header class="top">
-  <a class="logo" href="#accueil">Éclat<span>Auto</span></a>
-  <nav>
-    <a href="#services">Tarifs</a>
-    <a href="#reserver">Réserver</a>
-  </nav>
-</header>
+  <main>
+    <section id="accueil" class="hero">
+      <div class="hero-contenu">
+        <p class="sur-titre">NETTOYAGE À DOMICILE</p>
+        <h1>Des vitres propres,<br><em>sans y penser.</em></h1>
+        <p>Je viens chez vous pour nettoyer vos fenêtres, baies vitrées et Velux avec soin, à un prix simple et transparent.</p>
+        <a class="btn" href="#reserver">Calculer mon prix</a>
+      </div>
+      <div class="hero-decor" aria-hidden="true"><span>✦</span><strong>Clair<br>comme<br>neuf</strong></div>
+    </section>
 
-<main>
-  <section id="accueil" class="hero">
-    <h1>Votre voiture lavée,<br>sans bouger de chez vous.</h1>
-    <p>Un laveur vient avec son matériel devant votre maison ou votre bureau. Vous choisissez le jour, l’heure et la formule.</p>
-    <a class="btn" href="#reserver">Réserver un créneau</a>
-  </section>
+    <section id="tarifs">
+      <p class="sur-titre">DES FORMULES SIMPLES</p><h2>Choisissez le niveau de nettoyage</h2>
+      <div id="cartesServices" class="cartes"></div>
+      <p class="note">Le prix final dépend du nombre et du type de vitrages. Aucun supplément de déplacement dans la zone habituelle.</p>
+    </section>
 
-  <section id="services">
-    <h2>Nos formules</h2>
-    <div id="cartesServices" class="cartes"></div>
-    <p class="note">Le prix est identique pour tous les types de véhicules.</p>
-  </section>
+    <section id="fonctionnement" class="fonctionnement">
+      <p class="sur-titre">EN 3 ÉTAPES</p><h2>Réserver, c’est facile</h2>
+      <div class="etapes">
+        <article><span>01</span><h3>Indiquez vos vitrages</h3><p>Comptez vos fenêtres classiques, baies vitrées et Velux.</p></article>
+        <article><span>02</span><h3>Choisissez un créneau</h3><p>Les horaires proposés s’adaptent à la semaine et au week-end.</p></article>
+        <article><span>03</span><h3>Je viens chez vous</h3><p>Vous recevez le récapitulatif et réglez après la prestation.</p></article>
+      </div>
+    </section>
 
-  <section id="reserver">
-    <h2>Réserver un lavage</h2>
-    <div class="reservation">
-      <form id="formResa" novalidate>
-
-        <fieldset>
-          <legend>Formule</legend>
-          <div id="choixService" class="choix"></div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Véhicule</legend>
-          <div class="ligne">
-            <label>Type
-              <select id="typeVehicule"></select>
-            </label>
-            <label>Marque et modèle
-              <input type="text" id="modele" placeholder="Renault Clio">
-            </label>
-          </div>
-          <div id="listeOptions" class="options"></div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Date et heure</legend>
-          <div id="calendrier" class="calendrier" aria-label="Choisir une date de rendez-vous"></div>
-          <input type="date" id="date" class="date-stockee" required aria-hidden="true" tabindex="-1">
-          <div id="creneaux" class="creneaux" role="radiogroup" aria-label="Créneaux horaires"></div>
-          <p class="erreur" id="errCreneau" hidden></p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Où doit venir le laveur ?</legend>
-          <label>Adresse
-            <input type="text" id="adresse" placeholder="12 rue de la Gare" required>
-          </label>
-          <div class="ligne">
-            <label>Code postal
-              <input type="text" id="cp" inputmode="numeric" maxlength="5" placeholder="59200" required>
-            </label>
-            <label>Ville
-              <input type="text" id="ville" placeholder="Tourcoing" required>
-            </label>
-          </div>
-          <div class="ligne">
-            <label class="check"><input type="checkbox" id="eau"> J’ai un robinet extérieur accessible</label>
-            <label class="check"><input type="checkbox" id="elec"> J’ai une prise électrique accessible</label>
-          </div>
-          <label>Informations pour le laveur
-            <textarea id="infos" rows="3" placeholder="Code du portail, étage du parking, emplacement de la voiture…"></textarea>
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Vos coordonnées</legend>
-          <div class="ligne">
-            <label>Nom
-              <input type="text" id="nom" autocomplete="name" required>
-            </label>
-            <label>Téléphone
-              <input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="14" required>
-            </label>
-          </div>
-          <label>E-mail
-            <input type="email" id="email" autocomplete="email" required>
-          </label>
-        </fieldset>
-
-        <p class="erreur" id="errForm" hidden></p>
-        <button type="submit" class="btn">Confirmer la réservation</button>
-      </form>
-
-      <aside class="recap" aria-live="polite">
-        <h3>Votre commande</h3>
-        <dl id="recapLignes"></dl>
-        <p class="total">Total <strong id="recapTotal">0 €</strong></p>
-        <p class="note">Paiement après le lavage, sur place.</p>
-      </aside>
-    </div>
-
-    <div id="confirmation" class="confirmation" hidden></div>
-  </section>
-
-</main>
-
-<footer>
-  <p>ÉclatAuto – maquette de démonstration. Les réservations restent dans votre navigateur.</p>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
-<script>
-  // À compléter avec les identifiants de ton compte EmailJS.
-  window.EMAIL_CONFIG = {
-    publicKey: "",
-    serviceId: "",
-    templateId: "",
-    recipient: ""
-  };
-</script>
-<script src="script.js?v=6"></script>
+    <section id="reserver">
+      <p class="sur-titre">VOTRE RENDEZ-VOUS</p><h2>Réserver un nettoyage</h2>
+      <div class="reservation">
+        <form id="formResa" novalidate>
+          <fieldset><legend>1. Votre formule</legend><div id="choixService" class="choix"></div></fieldset>
+          <fieldset>
+            <legend>2. Combien de vitrages ?</legend><p class="aide">Comptez chaque élément à nettoyer. Une baie vitrée compte comme une unité.</p>
+            <div class="quantites">
+              <label><span>Fenêtres classiques</span><small>Fenêtres à un ou plusieurs carreaux</small><input type="number" id="nbStandard" min="0" max="100" value="0" inputmode="numeric"></label>
+              <label><span>Baies vitrées</span><small>Grande fenêtre ou porte-fenêtre</small><input type="number" id="nbBaies" min="0" max="50" value="0" inputmode="numeric"></label>
+              <label><span>Velux</span><small>Fenêtre de toit accessible</small><input type="number" id="nbVelux" min="0" max="50" value="0" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Date et heure</legend>
+            <div id="calendrier" class="calendrier" aria-label="Choisir une date de rendez-vous"></div>
+            <input type="date" id="date" class="date-stockee" required aria-hidden="true" tabindex="-1">
+            <div id="creneaux" class="creneaux" role="radiogroup" aria-label="Créneaux horaires"></div><p class="erreur" id="errCreneau" hidden></p>
+          </fieldset>
+          <fieldset>
+            <legend>4. Où intervenir ?</legend>
+            <label>Adresse<input type="text" id="adresse" placeholder="12 rue de la Gare" required></label>
+            <div class="ligne"><label>Code postal<input type="text" id="cp" inputmode="numeric" maxlength="5" placeholder="59200" required></label><label>Ville<input type="text" id="ville" placeholder="Tourcoing" required></label></div>
+            <label>Informations utiles<textarea id="infos" rows="3" placeholder="Étage, accès, fenêtres difficiles d’accès…"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend>5. Vos coordonnées</legend>
+            <div class="ligne"><label>Nom<input type="text" id="nom" autocomplete="name" required></label><label>Téléphone<input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="14" required></label></div>
+            <label>E-mail<input type="email" id="email" autocomplete="email" required></label>
+          </fieldset>
+          <p class="erreur" id="errForm" hidden></p><button type="submit" class="btn">Confirmer la réservation</button>
+        </form>
+        <aside class="recap" aria-live="polite"><span class="recap-etiquette">RÉCAPITULATIF</span><h3>Votre estimation</h3><dl id="recapLignes"></dl><p class="total">Total <strong id="recapTotal">0 €</strong></p><p class="note">Prix annoncé avant la venue. Paiement après le nettoyage.</p></aside>
+      </div>
+      <div id="confirmation" class="confirmation" hidden></div>
+    </section>
+  </main>
+  <footer><p>Éclat Vitres · Nettoyage de vitres à domicile</p></footer>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
