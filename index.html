@@ -60,9 +60,12 @@
           </fieldset>
           <fieldset>
             <legend>4. Parrainage</legend>
-            <label class="case-parrainage"><input type="checkbox" id="parrainage"><span>Je demande la remise de parrainage de 20 %</span><button type="button" class="info-bouton" id="infoParrainage" aria-label="Comment fonctionne le parrainage">i</button></label>
-            <p class="aide-parrainage" id="aideParrainage" hidden>Si une personne vous a recommandé(e), indiquez son nom ci-dessous. La remise de 20 % est appliquée provisoirement au total. Le parrainage est valable une seule fois par personne et sera vérifié manuellement.</p>
-            <div id="blocParrain" hidden><label>Nom de la personne liée au parrainage<input type="text" id="nomParrain" placeholder="Ex. Monsieur Soubiron"></label></div>
+            <label class="case-parrainage"><input type="checkbox" id="parrainage"><span>Mon rendez-vous concerne un parrainage</span><button type="button" class="info-bouton" id="infoParrainage" aria-label="Comment fonctionne le parrainage">i</button></label>
+            <p class="aide-parrainage" id="aideParrainage" hidden>La personne recommandée indique le nom de son parrain, sans remise immédiate. Le parrain pourra demander 20 % de réduction lors de sa prochaine réservation. Le parrainage est valable une seule fois et sera vérifié manuellement.</p>
+            <div id="blocParrain" hidden>
+              <label>Votre situation<select id="typeParrainage"><option value="">Choisissez une option</option><option value="filleul">Je suis la personne recommandée (pas de remise maintenant)</option><option value="parrain">Je suis le parrain / la marraine (remise de 20 % à vérifier)</option></select></label>
+              <label>Nom de l’autre personne<input type="text" id="nomParrain" placeholder="Ex. Monsieur Soubiron ou Monsieur Dupont"></label>
+            </div>
           </fieldset>
           <fieldset>
             <legend>5. Où intervenir ?</legend>
@@ -83,6 +86,6 @@
     </section>
   </main>
   <footer><p>Éclat Vitres · Nettoyage de vitres à domicile</p></footer>
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>

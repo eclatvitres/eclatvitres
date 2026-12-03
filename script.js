@@ -22,15 +22,16 @@ function afficherServices() {
 function quantites() { return { vitrage: Number($("#nbVitrages").value) || 0 }; }
 function calculer() {
   const service = SERVICES.find((s) => s.id === document.querySelector('input[name="service"]:checked')?.value); if (!service) return null;
-  const q = quantites(), nombre = q.vitrage, sousTotal = nombre * service.prix.vitrage, parrainage = $("#parrainage")?.checked === true, remise = parrainage ? Math.round(sousTotal * TAUX_PARRAINAGE * 100) / 100 : 0;
+  const q = quantites(), nombre = q.vitrage, sousTotal = nombre * service.prix.vitrage, parrainage = $("#parrainage")?.checked === true, typeParrainage = $("#typeParrainage")?.value || "", remise = parrainage && typeParrainage === "parrain" ? Math.round(sousTotal * TAUX_PARRAINAGE * 100) / 100 : 0;
   const lignes = nombre ? [{ ...TYPES[0], nombre, prixUnitaire: service.prix.vitrage, total: sousTotal }] : [];
-  return { service, q, lignes, nombre, sousTotal, parrainage, remise, total: sousTotal - remise };
+  return { service, q, lignes, nombre, sousTotal, parrainage, typeParrainage, remise, total: sousTotal - remise };
 }
 function majRecap() {
   const c = calculer(); if (!c) return;
   let html = `<dt>${c.service.nom}</dt><dd></dd>`;
   html += c.lignes.length ? c.lignes.map((l) => `<dt>${l.nom} × ${l.nombre}</dt><dd>${euro(l.total)}</dd>`).join("") : '<dt class="vide">Indiquez le nombre de fenêtres.</dt><dd></dd>';
-  if (c.parrainage && c.sousTotal > 0) html += `<dt class="remise">Remise parrainage (-20 %)</dt><dd class="remise">−${euro(c.remise)}</dd>`;
+  if (c.parrainage && c.typeParrainage === "parrain" && c.sousTotal > 0) html += `<dt class="remise">Remise du parrain (-20 %)</dt><dd class="remise">−${euro(c.remise)}</dd>`;
+  if (c.parrainage && c.typeParrainage === "filleul") html += '<dt class="remise">Parrainage enregistré</dt><dd class="remise">Remise au parrain</dd>';
   const jour = $("#date").value, h = document.querySelector('input[name="heure"]:checked')?.value;
   html += jour && h ? `<dt>Rendez-vous</dt><dd>${new Date(jour + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} à ${h.replace(":", " h ")}</dd>` : '<dt class="vide">Choisissez une date et une heure.</dt><dd></dd>';
   $("#recapLignes").innerHTML = html; $("#recapTotal").textContent = euro(c.total);
@@ -73,12 +74,14 @@ function envoyer(e) {
   if (estJourFerie($("#date").value)) return erreur("#errCreneau", "Les réservations ne sont pas disponibles les jours fériés.");
   if (!c || !c.nombre) return erreur("#errForm", "Indiquez au moins un vitrage à nettoyer.");
   if (["#adresse", "#cp", "#ville", "#nom", "#tel", "#email"].some((id) => !$(id).value.trim())) return erreur("#errForm", "Complétez vos coordonnées et l’adresse d’intervention.");
-  if ($("#parrainage").checked && !$("#nomParrain").value.trim()) return erreur("#errForm", "Indiquez le nom de la personne liée au parrainage.");
+  if ($("#parrainage").checked && !$("#typeParrainage").value) return erreur("#errForm", "Choisissez votre situation dans le parrainage.");
+  if ($("#parrainage").checked && !$("#nomParrain").value.trim()) return erreur("#errForm", "Indiquez le nom de l’autre personne liée au parrainage.");
   if (!/^\d{5}$/.test($("#cp").value.trim())) return erreur("#errForm", "Le code postal doit contenir 5 chiffres.");
   if (!/^\S+@\S+\.\S+$/.test($("#email").value.trim())) return erreur("#errForm", "Cette adresse e-mail n’est pas valide.");
-  const resa = { id: "V" + Date.now().toString(36).toUpperCase(), statut: "a-faire", date: $("#date").value, heure, service: c.service.nom, details: c.lignes, nombre: c.nombre, sousTotal: c.sousTotal, remise: c.remise, parrainage: c.parrainage, nomParrain: $("#nomParrain").value.trim(), total: c.total, adresse: $("#adresse").value.trim(), cp: $("#cp").value.trim(), ville: $("#ville").value.trim(), infos: $("#infos").value.trim(), nom: $("#nom").value.trim(), tel: $("#tel").value.trim(), email: $("#email").value.trim() };
+  const resa = { id: "V" + Date.now().toString(36).toUpperCase(), statut: "a-faire", date: $("#date").value, heure, service: c.service.nom, details: c.lignes, nombre: c.nombre, sousTotal: c.sousTotal, remise: c.remise, parrainage: c.parrainage, typeParrainage: c.typeParrainage, nomParrain: $("#nomParrain").value.trim(), total: c.total, adresse: $("#adresse").value.trim(), cp: $("#cp").value.trim(), ville: $("#ville").value.trim(), infos: $("#infos").value.trim(), nom: $("#nom").value.trim(), tel: $("#tel").value.trim(), email: $("#email").value.trim() };
   const liste = charger(); liste.push(resa); sauver(liste);
-  const conf = $("#confirmation"); conf.hidden = false; conf.innerHTML = `<h3>Réservation confirmée</h3><p>Merci ${esc(resa.nom)}. Votre numéro est <strong>${resa.id}</strong>. Rendez-vous le ${new Date(resa.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${resa.heure.replace(":", " h ")}. ${resa.nombre} fenêtre(s) seront nettoyée(s) pour un total de <strong>${euro(resa.total)}</strong>${resa.parrainage ? " après la remise provisoire de 20 % à vérifier" : ""}.</p>`; conf.scrollIntoView({ behavior: "smooth", block: "center" });
+  const messageParrainage = resa.typeParrainage === "parrain" ? " après la remise provisoire de 20 % à vérifier" : resa.typeParrainage === "filleul" ? " ; le parrain pourra demander sa remise lors d’une prochaine réservation" : "";
+  const conf = $("#confirmation"); conf.hidden = false; conf.innerHTML = `<h3>Réservation confirmée</h3><p>Merci ${esc(resa.nom)}. Votre numéro est <strong>${resa.id}</strong>. Rendez-vous le ${new Date(resa.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${resa.heure.replace(":", " h ")}. ${resa.nombre} fenêtre(s) seront nettoyée(s) pour un total de <strong>${euro(resa.total)}</strong>${messageParrainage}.</p>`; conf.scrollIntoView({ behavior: "smooth", block: "center" });
   e.target.reset(); moisAffiche = new Date(); moisAffiche.setDate(1); $("#date").min = aujourdhui(); afficherCalendrier(); afficherCreneaux(); majRecap();
 }
 
@@ -88,4 +91,4 @@ $("#calendrier").addEventListener("click", (e) => { const nav = e.target.closest
 $("#tel").addEventListener("input", (e) => { e.target.value = formaterTelephone(e.target.value); });
 $("#formResa").addEventListener("input", majRecap); $("#formResa").addEventListener("change", majRecap); $("#formResa").addEventListener("submit", envoyer);
 $("#infoParrainage").addEventListener("click", () => { const aide = $("#aideParrainage"); aide.hidden = !aide.hidden; });
-$("#parrainage").addEventListener("change", (e) => { $("#blocParrain").hidden = !e.target.checked; majRecap(); });
+$("#parrainage").addEventListener("change", (e) => { $("#blocParrain").hidden = !e.target.checked; if (!e.target.checked) { $("#typeParrainage").value = ""; $("#nomParrain").value = ""; } majRecap(); });
