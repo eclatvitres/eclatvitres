@@ -72,6 +72,10 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 28p
 .etapes h3 { margin: 12px 0 6px; }
 .etapes p { margin: 0; color: var(--gris); }
 .aide { color: var(--gris); font-size: .9rem; margin: -4px 0 2px; }
+.case-parrainage { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-weight: 700; }
+.case-parrainage input { width: 18px; height: 18px; accent-color: var(--eau-fonce); }
+.info-bouton { width: 23px; height: 23px; border: 0; border-radius: 50%; background: var(--eau-fonce); color: #fff; font-weight: 800; cursor: pointer; }
+.aide-parrainage { background: var(--mousse); border-left: 3px solid var(--eau-fonce); padding: 10px 12px; color: var(--gris); font-size: .9rem; }
 .quantites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .quantites label { background: var(--mousse); border: 1.5px solid var(--ligne); border-radius: 12px; padding: 14px; }
 .quantites label span { font-weight: 700; }
@@ -179,6 +183,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--eau); outline: n
 .recap dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: .95rem; }
 .recap dd { margin: 0; text-align: right; font-weight: 600; }
 .recap dt.vide { grid-column: 1 / -1; color: var(--gris); }
+.recap dt.remise, .recap dd.remise { color: var(--eau-fonce); }
 .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--encre); margin: 16px 0 0; padding-top: 12px; font: 700 1.1rem var(--police); }
 .total strong { font-size: 2rem; color: var(--eau-fonce); }
 

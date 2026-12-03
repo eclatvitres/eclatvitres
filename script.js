@@ -1,17 +1,11 @@
 /* ===== Tarifs vitrages : accessibles et modifiables ===== */
 const SERVICES = [
-  { id: "interieur", nom: "Formule 1 – Intérieur", prix: { petite: 3, standard: 4, grande: 5, porte: 6, baie: 9, velux: 5 }, duree: "Vitrage intérieur", desc: "Nettoyage de la face intérieure et des traces du quotidien." },
-  { id: "exterieur", nom: "Formule 2 – Extérieur", prix: { petite: 3, standard: 4, grande: 5, porte: 6, baie: 9, velux: 5 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure et des rebords accessibles." },
-  { id: "double", nom: "Formule 3 – Intérieur + extérieur", prix: { petite: 5, standard: 7, grande: 9, porte: 10, baie: 15, velux: 8 }, duree: "Le nettoyage complet", desc: "Les deux faces, les rebords et une finition soignée.", star: true }
+  { id: "interieur", nom: "Formule 1 – Intérieur", prix: { vitrage: 3.5 }, duree: "Vitrage intérieur", desc: "Nettoyage de la face intérieure de vos fenêtres." },
+  { id: "exterieur", nom: "Formule 2 – Extérieur", prix: { vitrage: 3.5 }, duree: "Vitrage extérieur", desc: "Nettoyage de la face extérieure de vos fenêtres." },
+  { id: "double", nom: "Formule 3 – Intérieur + extérieur", prix: { vitrage: 7 }, duree: "Le nettoyage complet", desc: "Nettoyage des deux faces de vos fenêtres.", star: true }
 ];
-const TYPES = [
-  { id: "petite", nom: "Petites fenêtres" },
-  { id: "standard", nom: "Fenêtres standards" },
-  { id: "grande", nom: "Grandes fenêtres" },
-  { id: "porte", nom: "Portes-fenêtres" },
-  { id: "baie", nom: "Baies vitrées" },
-  { id: "velux", nom: "Velux accessibles" }
-];
+const TYPES = [{ id: "vitrage", nom: "Fenêtres" }];
+const TAUX_PARRAINAGE = 0.2;
 const CLE = "eclatvitres_reservations";
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -21,20 +15,22 @@ function charger() { try { return JSON.parse(localStorage.getItem(CLE)) || []; }
 function sauver(liste) { try { localStorage.setItem(CLE, JSON.stringify(liste)); } catch (e) { console.error("Sauvegarde impossible", e); } }
 
 function afficherServices() {
-  $("#cartesServices").innerHTML = SERVICES.map((s) => `<article class="carte ${s.star ? "star" : ""}">${s.star ? '<span class="badge">Le plus choisi</span>' : ""}<h3>${s.nom}</h3><p class="prix">à partir de ${s.prix.standard} €</p><p class="duree">${s.duree}</p><p>${s.desc}</p><button class="btn btn-secondaire" type="button" data-choix="${s.id}">Choisir cette formule</button></article>`).join("");
-  $("#choixService").innerHTML = SERVICES.map((s, i) => `<label><input type="radio" name="service" value="${s.id}" ${i === 2 ? "checked" : ""}><strong>${s.nom}</strong><small>Classique : ${s.prix.standard} € · unité</small></label>`).join("");
+  $("#cartesServices").innerHTML = SERVICES.map((s) => `<article class="carte ${s.star ? "star" : ""}">${s.star ? '<span class="badge">Le plus choisi</span>' : ""}<h3>${s.nom}</h3><p class="prix">${euro(s.prix.vitrage)} / fenêtre</p><p class="duree">${s.duree}</p><p>${s.desc}</p><button class="btn btn-secondaire" type="button" data-choix="${s.id}">Choisir cette formule</button></article>`).join("");
+  $("#choixService").innerHTML = SERVICES.map((s, i) => `<label><input type="radio" name="service" value="${s.id}" ${i === 2 ? "checked" : ""}><strong>${s.nom}</strong><small>${euro(s.prix.vitrage)} · fenêtre</small></label>`).join("");
 }
 
-function quantites() { return { petite: Number($("#nbPetites").value) || 0, standard: Number($("#nbStandard").value) || 0, grande: Number($("#nbGrandes").value) || 0, porte: Number($("#nbPortes").value) || 0, baie: Number($("#nbBaies").value) || 0, velux: Number($("#nbVelux").value) || 0 }; }
+function quantites() { return { vitrage: Number($("#nbVitrages").value) || 0 }; }
 function calculer() {
   const service = SERVICES.find((s) => s.id === document.querySelector('input[name="service"]:checked')?.value); if (!service) return null;
-  const q = quantites(), lignes = TYPES.filter((type) => q[type.id] > 0).map((type) => ({ ...type, nombre: q[type.id], prixUnitaire: service.prix[type.id], total: q[type.id] * service.prix[type.id] }));
-  return { service, q, lignes, nombre: Object.values(q).reduce((a, b) => a + b, 0), total: lignes.reduce((a, l) => a + l.total, 0) };
+  const q = quantites(), nombre = q.vitrage, sousTotal = nombre * service.prix.vitrage, parrainage = $("#parrainage")?.checked === true, remise = parrainage ? Math.round(sousTotal * TAUX_PARRAINAGE * 100) / 100 : 0;
+  const lignes = nombre ? [{ ...TYPES[0], nombre, prixUnitaire: service.prix.vitrage, total: sousTotal }] : [];
+  return { service, q, lignes, nombre, sousTotal, parrainage, remise, total: sousTotal - remise };
 }
 function majRecap() {
   const c = calculer(); if (!c) return;
   let html = `<dt>${c.service.nom}</dt><dd></dd>`;
-  html += c.lignes.length ? c.lignes.map((l) => `<dt>${l.nom} × ${l.nombre}</dt><dd>${euro(l.total)}</dd>`).join("") : '<dt class="vide">Indiquez le nombre de vitrages.</dt><dd></dd>';
+  html += c.lignes.length ? c.lignes.map((l) => `<dt>${l.nom} × ${l.nombre}</dt><dd>${euro(l.total)}</dd>`).join("") : '<dt class="vide">Indiquez le nombre de fenêtres.</dt><dd></dd>';
+  if (c.parrainage && c.sousTotal > 0) html += `<dt class="remise">Remise parrainage (-20 %)</dt><dd class="remise">−${euro(c.remise)}</dd>`;
   const jour = $("#date").value, h = document.querySelector('input[name="heure"]:checked')?.value;
   html += jour && h ? `<dt>Rendez-vous</dt><dd>${new Date(jour + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} à ${h.replace(":", " h ")}</dd>` : '<dt class="vide">Choisissez une date et une heure.</dt><dd></dd>';
   $("#recapLignes").innerHTML = html; $("#recapTotal").textContent = euro(c.total);
@@ -77,11 +73,12 @@ function envoyer(e) {
   if (estJourFerie($("#date").value)) return erreur("#errCreneau", "Les réservations ne sont pas disponibles les jours fériés.");
   if (!c || !c.nombre) return erreur("#errForm", "Indiquez au moins un vitrage à nettoyer.");
   if (["#adresse", "#cp", "#ville", "#nom", "#tel", "#email"].some((id) => !$(id).value.trim())) return erreur("#errForm", "Complétez vos coordonnées et l’adresse d’intervention.");
+  if ($("#parrainage").checked && !$("#nomParrain").value.trim()) return erreur("#errForm", "Indiquez le nom de la personne liée au parrainage.");
   if (!/^\d{5}$/.test($("#cp").value.trim())) return erreur("#errForm", "Le code postal doit contenir 5 chiffres.");
   if (!/^\S+@\S+\.\S+$/.test($("#email").value.trim())) return erreur("#errForm", "Cette adresse e-mail n’est pas valide.");
-  const resa = { id: "V" + Date.now().toString(36).toUpperCase(), statut: "a-faire", date: $("#date").value, heure, service: c.service.nom, details: c.lignes, nombre: c.nombre, total: c.total, adresse: $("#adresse").value.trim(), cp: $("#cp").value.trim(), ville: $("#ville").value.trim(), infos: $("#infos").value.trim(), nom: $("#nom").value.trim(), tel: $("#tel").value.trim(), email: $("#email").value.trim() };
+  const resa = { id: "V" + Date.now().toString(36).toUpperCase(), statut: "a-faire", date: $("#date").value, heure, service: c.service.nom, details: c.lignes, nombre: c.nombre, sousTotal: c.sousTotal, remise: c.remise, parrainage: c.parrainage, nomParrain: $("#nomParrain").value.trim(), total: c.total, adresse: $("#adresse").value.trim(), cp: $("#cp").value.trim(), ville: $("#ville").value.trim(), infos: $("#infos").value.trim(), nom: $("#nom").value.trim(), tel: $("#tel").value.trim(), email: $("#email").value.trim() };
   const liste = charger(); liste.push(resa); sauver(liste);
-  const conf = $("#confirmation"); conf.hidden = false; conf.innerHTML = `<h3>Réservation confirmée</h3><p>Merci ${esc(resa.nom)}. Votre numéro est <strong>${resa.id}</strong>. Rendez-vous le ${new Date(resa.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${resa.heure.replace(":", " h ")}. ${resa.nombre} vitrage(s) seront nettoyé(s), pour un total de <strong>${euro(resa.total)}</strong>.</p>`; conf.scrollIntoView({ behavior: "smooth", block: "center" });
+  const conf = $("#confirmation"); conf.hidden = false; conf.innerHTML = `<h3>Réservation confirmée</h3><p>Merci ${esc(resa.nom)}. Votre numéro est <strong>${resa.id}</strong>. Rendez-vous le ${new Date(resa.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} à ${resa.heure.replace(":", " h ")}. ${resa.nombre} fenêtre(s) seront nettoyée(s) pour un total de <strong>${euro(resa.total)}</strong>${resa.parrainage ? " après la remise provisoire de 20 % à vérifier" : ""}.</p>`; conf.scrollIntoView({ behavior: "smooth", block: "center" });
   e.target.reset(); moisAffiche = new Date(); moisAffiche.setDate(1); $("#date").min = aujourdhui(); afficherCalendrier(); afficherCreneaux(); majRecap();
 }
 
@@ -90,3 +87,5 @@ $("#cartesServices").addEventListener("click", (e) => { const b = e.target.close
 $("#calendrier").addEventListener("click", (e) => { const nav = e.target.closest("button[data-mois]"); if (nav) { moisAffiche.setMonth(moisAffiche.getMonth() + (nav.dataset.mois === "suivant" ? 1 : -1)); afficherCalendrier(); return; } const jour = e.target.closest("button[data-date]"); if (jour) choisirDate(jour.dataset.date); });
 $("#tel").addEventListener("input", (e) => { e.target.value = formaterTelephone(e.target.value); });
 $("#formResa").addEventListener("input", majRecap); $("#formResa").addEventListener("change", majRecap); $("#formResa").addEventListener("submit", envoyer);
+$("#infoParrainage").addEventListener("click", () => { const aide = $("#aideParrainage"); aide.hidden = !aide.hidden; });
+$("#parrainage").addEventListener("change", (e) => { $("#blocParrain").hidden = !e.target.checked; majRecap(); });

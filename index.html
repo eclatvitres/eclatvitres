@@ -35,7 +35,7 @@
     <section id="fonctionnement" class="fonctionnement">
       <p class="sur-titre">EN 3 ÉTAPES</p><h2>Réserver, c’est facile</h2>
       <div class="etapes">
-        <article><span>01</span><h3>Indiquez vos vitrages</h3><p>Comptez vos petites fenêtres, fenêtres standards, grandes fenêtres, portes-fenêtres, baies vitrées et Velux.</p></article>
+        <article><span>01</span><h3>Indiquez vos fenêtres</h3><p>Indiquez simplement le nombre de fenêtres à nettoyer.</p></article>
         <article><span>02</span><h3>Choisissez un créneau</h3><p>Les horaires proposés s’adaptent à la semaine et au week-end.</p></article>
         <article><span>03</span><h3>Je viens chez vous</h3><p>Vous recevez le récapitulatif et réglez après la prestation.</p></article>
       </div>
@@ -47,14 +47,9 @@
         <form id="formResa" novalidate>
           <fieldset><legend>1. Votre formule</legend><div id="choixService" class="choix"></div></fieldset>
           <fieldset>
-            <legend>2. Combien de vitrages ?</legend><p class="aide">Indiquez le nombre de chaque type de fenêtre. Chaque baie vitrée compte comme une unité.</p>
+            <legend>2. Combien de fenêtres ?</legend><p class="aide">Le tarif est calculé par fenêtre, quelle que soit sa taille.</p>
             <div class="quantites">
-              <label><span>Petites fenêtres</span><small>Petites ouvertures et fenêtres étroites</small><input type="number" id="nbPetites" min="0" max="100" value="0" inputmode="numeric"></label>
-              <label><span>Fenêtres standards</span><small>Fenêtres classiques à un ou plusieurs carreaux</small><input type="number" id="nbStandard" min="0" max="100" value="0" inputmode="numeric"></label>
-              <label><span>Grandes fenêtres</span><small>Fenêtres larges hors baie vitrée</small><input type="number" id="nbGrandes" min="0" max="100" value="0" inputmode="numeric"></label>
-              <label><span>Portes-fenêtres</span><small>Porte vitrée classique</small><input type="number" id="nbPortes" min="0" max="100" value="0" inputmode="numeric"></label>
-              <label><span>Baies vitrées</span><small>Grande baie vitrée</small><input type="number" id="nbBaies" min="0" max="50" value="0" inputmode="numeric"></label>
-              <label><span>Velux accessibles</span><small>Fenêtres de toit accessibles</small><input type="number" id="nbVelux" min="0" max="50" value="0" inputmode="numeric"></label>
+              <label><span>Nombre de fenêtres</span><small>Comptez chaque fenêtre, baie, porte-fenêtre ou Velux</small><input type="number" id="nbVitrages" min="0" max="100" value="0" inputmode="numeric"></label>
             </div>
           </fieldset>
           <fieldset>
@@ -64,13 +59,19 @@
             <div id="creneaux" class="creneaux" role="radiogroup" aria-label="Créneaux horaires"></div><p class="erreur" id="errCreneau" hidden></p>
           </fieldset>
           <fieldset>
-            <legend>4. Où intervenir ?</legend>
+            <legend>4. Parrainage</legend>
+            <label class="case-parrainage"><input type="checkbox" id="parrainage"><span>Je demande la remise de parrainage de 20 %</span><button type="button" class="info-bouton" id="infoParrainage" aria-label="Comment fonctionne le parrainage">i</button></label>
+            <p class="aide-parrainage" id="aideParrainage" hidden>Si une personne vous a recommandé(e), indiquez son nom ci-dessous. La remise de 20 % est appliquée provisoirement au total. Le parrainage est valable une seule fois par personne et sera vérifié manuellement.</p>
+            <div id="blocParrain" hidden><label>Nom de la personne liée au parrainage<input type="text" id="nomParrain" placeholder="Ex. Monsieur Soubiron"></label></div>
+          </fieldset>
+          <fieldset>
+            <legend>5. Où intervenir ?</legend>
             <label>Adresse<input type="text" id="adresse" placeholder="12 rue de la Gare" required></label>
             <div class="ligne"><label>Code postal<input type="text" id="cp" inputmode="numeric" maxlength="5" placeholder="59200" required></label><label>Ville<input type="text" id="ville" placeholder="Tourcoing" required></label></div>
             <label>Informations utiles<textarea id="infos" rows="3" placeholder="Étage, accès, fenêtres difficiles d’accès…"></textarea></label>
           </fieldset>
           <fieldset>
-            <legend>5. Vos coordonnées</legend>
+            <legend>6. Vos coordonnées</legend>
             <div class="ligne"><label>Nom<input type="text" id="nom" autocomplete="name" required></label><label>Téléphone<input type="tel" id="tel" inputmode="numeric" autocomplete="tel" placeholder="06 12 34 56 78" maxlength="14" required></label></div>
             <label>E-mail<input type="email" id="email" autocomplete="email" required></label>
           </fieldset>
@@ -82,6 +83,6 @@
     </section>
   </main>
   <footer><p>Éclat Vitres · Nettoyage de vitres à domicile</p></footer>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
