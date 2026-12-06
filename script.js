@@ -189,52 +189,6 @@ function envoyer(e) {
   afficherCalendrier();
   afficherCreneaux();
   majRecap();
-  afficherLaveur();
-}
-
-/* ===== Espace laveur ===== */
-function afficherLaveur() {
-  const liste = charger().sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
-  const aFaire = liste.filter((r) => r.statut === "a-faire");
-  const chiffre = liste.filter((r) => r.statut === "fait").reduce((s, r) => s + r.total, 0);
-
-  $("#bilan").innerHTML = `
-    <div><strong>${aFaire.length}</strong>lavage(s) à faire</div>
-    <div><strong>${euro(chiffre)}</strong>encaissé</div>`;
-
-  if (!liste.length) {
-    $("#listeResa").innerHTML = '<p class="vide-msg">Aucune réservation pour le moment. Faites-en une ci-dessus pour la voir apparaître ici.</p>';
-    return;
-  }
-  $("#listeResa").innerHTML = liste.map((r) => `
-    <article class="resa ${r.statut === "fait" ? "fait" : ""}">
-      <h3>${new Date(r.date + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })} à ${r.heure.replace(":", " h ")} – ${esc(r.service)} (${euro(r.total)})</h3>
-      <p><strong>${esc(r.nom)}</strong> · ${esc(r.tel)} · ${esc(r.email)}</p>
-      <p>${esc(r.adresse)}, ${esc(r.cp)} ${esc(r.ville)}</p>
-      <p>${esc(r.vehicule)}${r.modele ? " : " + esc(r.modele) : ""}${r.plaque ? " (" + esc(r.plaque) + ")" : ""}</p>
-      <p>Eau : ${r.eau ? "oui" : "non"} · Électricité : ${r.elec ? "oui" : "non"}${r.options.length ? " · Options : " + esc(r.options.join(", ")) : ""}</p>
-      ${r.infos ? `<p>Note du client : ${esc(r.infos)}</p>` : ""}
-      <div class="actions">
-        <button type="button" data-action="statut" data-id="${r.id}">${r.statut === "fait" ? "Remettre à faire" : "Marquer comme terminé"}</button>
-        <button type="button" class="danger" data-action="suppr" data-id="${r.id}">Supprimer</button>
-      </div>
-    </article>`).join("");
-}
-
-function actionLaveur(e) {
-  const b = e.target.closest("button[data-action]");
-  if (!b) return;
-  let liste = charger();
-  if (b.dataset.action === "suppr") {
-    if (!confirm("Supprimer cette réservation ?")) return;
-    liste = liste.filter((r) => r.id !== b.dataset.id);
-  } else {
-    const r = liste.find((x) => x.id === b.dataset.id);
-    if (r) r.statut = r.statut === "fait" ? "a-faire" : "fait";
-  }
-  sauver(liste);
-  afficherLaveur();
-  afficherCreneaux();
 }
 
 /* ===== Démarrage ===== */
@@ -249,7 +203,6 @@ $("#date").min = aujourdhui();
 afficherCalendrier();
 afficherCreneaux();
 majRecap();
-afficherLaveur();
 
 $("#cartesServices").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-choix]");
@@ -275,4 +228,3 @@ $("#calendrier").addEventListener("click", (e) => {
 });
 $("#formResa").addEventListener("change", majRecap);
 $("#formResa").addEventListener("submit", envoyer);
-$("#listeResa").addEventListener("click", actionLaveur);
