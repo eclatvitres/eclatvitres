@@ -88,6 +88,24 @@ input:focus, select:focus, textarea:focus { border-color: var(--eau); outline: n
 .check input { width: 18px; height: 18px; accent-color: var(--eau); }
 .options { display: flex; flex-wrap: wrap; gap: 10px; }
 
+.date-label { margin-bottom: -8px; }
+.date-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.calendrier { background: linear-gradient(145deg, #f8fcff, #edf7fb); border: 1px solid #cfe4ee; border-radius: 18px; padding: 16px; max-width: 430px; box-shadow: 0 10px 24px rgba(14,42,59,.08); }
+.calendrier-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.calendrier-entete strong { font: 800 1.15rem var(--police); text-transform: capitalize; color: var(--encre); }
+.mois-btn { width: 36px; height: 36px; border: 1px solid #c6dce7; border-radius: 50%; background: #fff; color: var(--eau-fonce); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: .2s ease; }
+.mois-btn:hover { background: var(--eau); color: #fff; transform: translateY(-1px); }
+.jours-semaine, .jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; text-align: center; }
+.jours-semaine { color: var(--gris); font-size: .75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+.jour, .jour-vide { aspect-ratio: 1; min-height: 38px; }
+.jour { border: 1px solid transparent; border-radius: 12px; background: rgba(255,255,255,.82); color: var(--encre); font: 700 .95rem var(--police); cursor: pointer; transition: .2s ease; }
+.jour:hover:not(:disabled) { border-color: var(--eau); color: var(--eau-fonce); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(26,143,208,.16); }
+.jour.aujourd-hui { border-color: var(--soleil); }
+.jour.selectionne { background: var(--eau); color: #fff; border-color: var(--eau); box-shadow: 0 5px 12px rgba(26,143,208,.3); }
+.jour:disabled { background: #e5edf1; color: #99aab3; cursor: not-allowed; text-decoration: line-through; }
+.legende-calendrier { display: flex; align-items: center; gap: 8px; color: var(--gris); font-size: .78rem; margin: 14px 0 0; }
+.legende-calendrier span { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: var(--eau); }
+
 /* Choix de formule, options, créneaux : boutons radio / cases stylés */
 .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .choix label, .creneaux label, .options label {

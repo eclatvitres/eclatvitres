@@ -30,7 +30,7 @@
   <section id="services">
     <h2>Nos formules</h2>
     <div id="cartesServices" class="cartes"></div>
-    <p class="note">Prix pour une citadine. Berline / SUV : +20 %. Utilitaire : +40 %.</p>
+    <p class="note">Des tarifs simples et identiques pour tous les véhicules. Aucun supplément selon le véhicule ou les options.</p>
   </section>
 
   <section id="reserver">
@@ -56,14 +56,13 @@
               <input type="text" id="plaque" placeholder="AB-123-CD">
             </label>
           </div>
-          <div id="listeOptions" class="options"></div>
         </fieldset>
 
         <fieldset>
           <legend>Date et heure</legend>
-          <label>Jour
-            <input type="date" id="date" required>
-          </label>
+          <label class="date-label">Jour du rendez-vous</label>
+          <div class="calendrier" id="calendrier" aria-label="Calendrier de réservation"></div>
+          <input type="date" id="date" required class="date-hidden" aria-hidden="true" tabindex="-1">
           <div id="creneaux" class="creneaux" role="radiogroup" aria-label="Créneaux horaires"></div>
           <p class="erreur" id="errCreneau" hidden></p>
         </fieldset>

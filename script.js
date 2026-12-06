@@ -1,21 +1,18 @@
 /* ===== Données (modifiables) ===== */
 const SERVICES = [
-  { id: "express", nom: "Express", prix: 25, duree: "45 min", desc: "Extérieur, jantes et vitres." },
-  { id: "complet", nom: "Complet", prix: 49, duree: "1 h 30", desc: "Extérieur + aspiration et nettoyage de l’intérieur.", star: true },
-  { id: "premium", nom: "Premium", prix: 89, duree: "3 h", desc: "Complet + cire protectrice et shampoing des sièges." }
+  { id: "interieur", nom: "Intérieur", prix: 20, duree: "1 h", desc: "Aspiration et nettoyage complet de l’intérieur, sans lavage des sièges." },
+  { id: "exterieur", nom: "Extérieur", prix: 25, duree: "1 h", desc: "Lavage extérieur et nettoyage des vitres." },
+  { id: "complet", nom: "Intérieur + extérieur", prix: 50, duree: "2 h", desc: "La prestation complète : intérieur et extérieur.", star: true }
 ];
 const VEHICULES = {
-  citadine:   { nom: "Citadine", coef: 1 },
-  berline:    { nom: "Berline / SUV", coef: 1.2 },
-  utilitaire: { nom: "Utilitaire", coef: 1.4 }
+  citadine:   { nom: "Citadine" },
+  berline:    { nom: "Berline / SUV" },
+  utilitaire: { nom: "Utilitaire" }
 };
-const OPTIONS = [
-  { id: "jantes", nom: "Jantes détaillées", prix: 10 },
-  { id: "poils",  nom: "Poils d’animaux",   prix: 15 },
-  { id: "odeur",  nom: "Désodorisant",      prix: 8 }
-];
 const CRENEAUX = ["09:00", "11:00", "14:00", "16:00"];
 const CLE = "eclatauto_reservations";
+let moisAffiche = new Date();
+moisAffiche.setDate(1);
 
 /* ===== Outils ===== */
 const $ = (s) => document.querySelector(s);
@@ -50,8 +47,48 @@ function afficherServices() {
   $("#typeVehicule").innerHTML = Object.entries(VEHICULES)
     .map(([id, v]) => `<option value="${id}">${v.nom}</option>`).join("");
 
-  $("#listeOptions").innerHTML = OPTIONS.map((o) => `
-    <label><input type="checkbox" name="option" value="${o.id}"> ${o.nom} (+${o.prix} €)</label>`).join("");
+}
+
+function formatMois(date) {
+  return date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+}
+
+function estPasse(date) {
+  return date < aujourdhui();
+}
+
+function afficherCalendrier() {
+  const calendrier = $("#calendrier");
+  const annee = moisAffiche.getFullYear();
+  const mois = moisAffiche.getMonth();
+  const premierJour = new Date(annee, mois, 1);
+  const dernierJour = new Date(annee, mois + 1, 0).getDate();
+  const decalage = (premierJour.getDay() + 6) % 7;
+  const selection = $("#date").value;
+  const jours = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+  let html = `<div class="calendrier-entete">
+    <button type="button" class="mois-btn" data-mois="precedent" aria-label="Mois précédent">‹</button>
+    <strong>${formatMois(moisAffiche)}</strong>
+    <button type="button" class="mois-btn" data-mois="suivant" aria-label="Mois suivant">›</button>
+  </div><div class="jours-semaine">${jours.map((j) => `<span>${j}</span>`).join("")}</div><div class="jours">`;
+  for (let i = 0; i < decalage; i++) html += '<span class="jour-vide"></span>';
+  for (let jour = 1; jour <= dernierJour; jour++) {
+    const valeur = `${annee}-${String(mois + 1).padStart(2, "0")}-${String(jour).padStart(2, "0")}`;
+    const date = new Date(annee, mois, jour);
+    const dimanche = date.getDay() === 0;
+    const indisponible = estPasse(valeur) || dimanche;
+    const aujourd = valeur === aujourdhui();
+    html += `<button type="button" class="jour ${selection === valeur ? "selectionne" : ""} ${aujourd ? "aujourd-hui" : ""}" data-date="${valeur}" ${indisponible ? "disabled" : ""}>${jour}</button>`;
+  }
+  html += "</div><p class=\"legende-calendrier\"><span></span> Créneaux disponibles · Dimanche indisponible</p>";
+  calendrier.innerHTML = html;
+}
+
+function choisirDate(valeur) {
+  $("#date").value = valeur;
+  afficherCalendrier();
+  afficherCreneaux();
+  majRecap();
 }
 
 /* ===== Créneaux : on grise ceux déjà réservés ===== */
@@ -73,19 +110,15 @@ function afficherCreneaux() {
 function calculer() {
   const s = SERVICES.find((x) => x.id === document.querySelector('input[name="service"]:checked')?.value);
   const v = VEHICULES[$("#typeVehicule").value];
-  const opts = [...document.querySelectorAll('input[name="option"]:checked')]
-    .map((c) => OPTIONS.find((o) => o.id === c.value));
   if (!s) return null;
-  const base = Math.round(s.prix * v.coef);
-  const total = base + opts.reduce((somme, o) => somme + o.prix, 0);
-  return { s, v, opts, base, total };
+  const base = s.prix;
+  return { s, v, opts: [], base, total: base };
 }
 
 function majRecap() {
   const c = calculer();
   if (!c) return;
   let html = `<dt>${c.s.nom} (${c.v.nom})</dt><dd>${euro(c.base)}</dd>`;
-  html += c.opts.map((o) => `<dt>${o.nom}</dt><dd>${euro(o.prix)}</dd>`).join("");
   const jour = $("#date").value, h = document.querySelector('input[name="heure"]:checked')?.value;
   html += jour && h
     ? `<dt>Rendez-vous</dt><dd>${new Date(jour + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} à ${h.replace(":", " h ")}</dd>`
@@ -131,7 +164,7 @@ function envoyer(e) {
     statut: "a-faire",
     date: $("#date").value, heure,
     service: c.s.nom, vehicule: c.v.nom,
-    options: c.opts.map((o) => o.nom),
+    options: [],
     total: c.total,
     modele: $("#modele").value.trim(), plaque: $("#plaque").value.trim().toUpperCase(),
     adresse: $("#adresse").value.trim(), cp: $("#cp").value.trim(), ville: $("#ville").value.trim(),
@@ -153,6 +186,7 @@ function envoyer(e) {
 
   e.target.reset();
   $("#date").min = aujourdhui();
+  afficherCalendrier();
   afficherCreneaux();
   majRecap();
   afficherLaveur();
@@ -212,6 +246,7 @@ function aujourdhui() {
 
 afficherServices();
 $("#date").min = aujourdhui();
+afficherCalendrier();
 afficherCreneaux();
 majRecap();
 afficherLaveur();
@@ -223,7 +258,21 @@ $("#cartesServices").addEventListener("click", (e) => {
   majRecap();
   $("#reserver").scrollIntoView();
 });
-$("#date").addEventListener("change", () => { afficherCreneaux(); majRecap(); });
+$("#calendrier").addEventListener("click", (e) => {
+  const bouton = e.target.closest("button");
+  if (!bouton) return;
+  if (bouton.dataset.date) choisirDate(bouton.dataset.date);
+  if (bouton.dataset.mois === "precedent") {
+    const courant = new Date();
+    courant.setDate(1);
+    const moisPrecedent = new Date(moisAffiche.getFullYear(), moisAffiche.getMonth() - 1, 1);
+    if (moisPrecedent >= courant) { moisAffiche = moisPrecedent; afficherCalendrier(); }
+  }
+  if (bouton.dataset.mois === "suivant") {
+    moisAffiche = new Date(moisAffiche.getFullYear(), moisAffiche.getMonth() + 1, 1);
+    afficherCalendrier();
+  }
+});
 $("#formResa").addEventListener("change", majRecap);
 $("#formResa").addEventListener("submit", envoyer);
 $("#listeResa").addEventListener("click", actionLaveur);
