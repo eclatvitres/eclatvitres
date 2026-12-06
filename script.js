@@ -9,7 +9,6 @@ const VEHICULES = {
   berline:    { nom: "Berline / SUV" },
   utilitaire: { nom: "Utilitaire" }
 };
-const CRENEAUX = ["09:00", "11:00", "14:00", "16:00"];
 const CLE = "eclatauto_reservations";
 let moisAffiche = new Date();
 moisAffiche.setDate(1);
@@ -57,6 +56,16 @@ function estPasse(date) {
   return date < aujourdhui();
 }
 
+function creneauxPourDate(jour) {
+  const date = new Date(`${jour}T12:00:00`);
+  const semaine = date.getDay();
+  if (semaine === 0 || semaine === 6) {
+    return Array.from({ length: 10 }, (_, i) => `${String(i + 9).padStart(2, "0")}:00`);
+  }
+  if (semaine === 3) return ["15:00", "16:00", "17:00"];
+  return ["18:00"];
+}
+
 function afficherCalendrier() {
   const calendrier = $("#calendrier");
   const annee = moisAffiche.getFullYear();
@@ -75,12 +84,11 @@ function afficherCalendrier() {
   for (let jour = 1; jour <= dernierJour; jour++) {
     const valeur = `${annee}-${String(mois + 1).padStart(2, "0")}-${String(jour).padStart(2, "0")}`;
     const date = new Date(annee, mois, jour);
-    const dimanche = date.getDay() === 0;
-    const indisponible = estPasse(valeur) || dimanche;
+    const indisponible = estPasse(valeur);
     const aujourd = valeur === aujourdhui();
     html += `<button type="button" class="jour ${selection === valeur ? "selectionne" : ""} ${aujourd ? "aujourd-hui" : ""}" data-date="${valeur}" ${indisponible ? "disabled" : ""}>${jour}</button>`;
   }
-  html += "</div><p class=\"legende-calendrier\"><span></span> Créneaux disponibles · Dimanche indisponible</p>";
+  html += "</div><p class=\"legende-calendrier\"><span></span> Jours passés indisponibles</p>";
   calendrier.innerHTML = html;
 }
 
@@ -99,7 +107,7 @@ function afficherCreneaux() {
     return;
   }
   const pris = charger().filter((r) => r.date === jour).map((r) => r.heure);
-  $("#creneaux").innerHTML = CRENEAUX.map((h) => {
+  $("#creneaux").innerHTML = creneauxPourDate(jour).map((h) => {
     const complet = pris.includes(h);
     return `<label class="${complet ? "complet" : ""}">
       <input type="radio" name="heure" value="${h}" ${complet ? "disabled" : ""}> ${h.replace(":", " h ")}</label>`;
